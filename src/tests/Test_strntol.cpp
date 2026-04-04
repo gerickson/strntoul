@@ -646,6 +646,20 @@ static void TestShortLengths(nlTestSuite *inSuite __attribute__((unused)),
     NL_TEST_ASSERT(inSuite, lResult == 12);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == 0);
+
+    // 3: Test short implicit base with bare "0".
+    //
+    // "0x2A" with length 1 and implicit base should see only the '0',
+    // treat it as the value zero, and consume the one character.
+
+    errno   = 0;
+    lString = "0x2A";
+    lLength = 1;
+
+    lResult = strntol(lString, lLength, &lEnd, 0);  // or strntol for the signed suite
+    NL_TEST_ASSERT(inSuite, lResult == 0);
+    NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
+    NL_TEST_ASSERT(inSuite, errno == 0);
 }
 
 static void TestBadHexLeading(nlTestSuite *inSuite __attribute__((unused)),
