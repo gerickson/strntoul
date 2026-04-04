@@ -59,6 +59,10 @@ HandleBase(const char *&aString, const size_t &aLength, const int &aBase)
                 }
                 else
                 {
+                    // Back up so the leading '0' is available to the
+                    // conversion loop as a valid octal (or decimal) digit.
+
+                    aString--;
                     lRetval = 8;
                 }
             }

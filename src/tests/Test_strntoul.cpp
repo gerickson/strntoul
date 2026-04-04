@@ -145,7 +145,45 @@ static void TestImplicitBase(nlTestSuite *inSuite __attribute__((unused)),
     char *        lEnd;
 
 
-    // 1: Test octal (8)
+    // 1: Test bare zero with implicit base
+
+    // 1.1: A bare "0" with implicit base should parse as the value
+    //      zero (0), not be consumed as an octal prefix with no
+    //      digits following.
+
+    errno   = 0;
+    lString = "0";
+    lLength = strlen(lString);
+
+    lResult = strntoul(lString, lLength, &lEnd, kBase);
+    NL_TEST_ASSERT(inSuite, lResult == 0);
+    NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
+    NL_TEST_ASSERT(inSuite, errno == 0);
+
+    // 1.2: A bare "00" with implicit base should parse as zero (0)
+    //      in octal and consume both characters.
+
+    errno   = 0;
+    lString = "00";
+    lLength = strlen(lString);
+
+    lResult = strntoul(lString, lLength, &lEnd, kBase);
+    NL_TEST_ASSERT(inSuite, lResult == 0);
+    NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
+    NL_TEST_ASSERT(inSuite, errno == 0);
+
+    // 1.3: "01" with implicit base should parse as octal 1.
+
+    errno   = 0;
+    lString = "01";
+    lLength = strlen(lString);
+
+    lResult = strntoul(lString, lLength, &lEnd, kBase);
+    NL_TEST_ASSERT(inSuite, lResult == 1);
+    NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
+    NL_TEST_ASSERT(inSuite, errno == 0);
+
+    // 2: Test octal (8)
 
     errno   = 0;
     lString = "007";
@@ -156,7 +194,7 @@ static void TestImplicitBase(nlTestSuite *inSuite __attribute__((unused)),
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == 0);
 
-    // 2: Test decimal (10)
+    // 3: Test decimal (10)
 
     errno   = 0;
     lString = "13";
@@ -176,7 +214,7 @@ static void TestImplicitBase(nlTestSuite *inSuite __attribute__((unused)),
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == 0);
 
-    // 3: Test hexadecimal (16)
+    // 4: Test hexadecimal (16)
 
     errno   = 0;
     lString = "0xaf";
@@ -562,6 +600,20 @@ static void TestShortLengths(nlTestSuite *inSuite __attribute__((unused)),
 
     lResult = strntoul(lString, lLength, &lEnd, 16);
     NL_TEST_ASSERT(inSuite, lResult == 12);
+    NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
+    NL_TEST_ASSERT(inSuite, errno == 0);
+
+    // 3: Test short implicit base with bare "0".
+    //
+    // "0x2A" with length 1 and implicit base should see only the '0',
+    // treat it as the value zero, and consume the one character.
+
+    errno   = 0;
+    lString = "0x2A";
+    lLength = 1;
+
+    lResult = strntoul(lString, lLength, &lEnd, 0);  // or strntol for the signed suite
+    NL_TEST_ASSERT(inSuite, lResult == 0);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == 0);
 }
