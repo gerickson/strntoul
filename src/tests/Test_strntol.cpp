@@ -401,8 +401,6 @@ static void TestOverflow(nlTestSuite *inSuite __attribute__((unused)),
     lLength = strlen(lString);
 
     lResult = strntol(lString, lLength, &lEnd, 16);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == LONG_MAX);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == ERANGE);
@@ -412,8 +410,6 @@ static void TestOverflow(nlTestSuite *inSuite __attribute__((unused)),
     lLength = strlen(lString);
 
     lResult = strntol(lString, lLength, &lEnd, 16);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == LONG_MAX);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == ERANGE);
@@ -427,8 +423,6 @@ static void TestOverflow(nlTestSuite *inSuite __attribute__((unused)),
     lLength = strlen(lString);
 
     lResult = strntol(lString, lLength, &lEnd, 10);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == LONG_MAX);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == ERANGE);
@@ -438,8 +432,6 @@ static void TestOverflow(nlTestSuite *inSuite __attribute__((unused)),
     lLength = strlen(lString);
 
     lResult = strntol(lString, lLength, &lEnd, 10);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == LONG_MAX);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == ERANGE);
@@ -451,8 +443,6 @@ static void TestOverflow(nlTestSuite *inSuite __attribute__((unused)),
     lLength = strlen(lString);
 
     lResult = strntol(lString, lLength, &lEnd, 10);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == LONG_MIN);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == ERANGE);
@@ -462,8 +452,6 @@ static void TestOverflow(nlTestSuite *inSuite __attribute__((unused)),
     lLength = strlen(lString);
 
     lResult = strntol(lString, lLength, &lEnd, 10);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == LONG_MIN);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == ERANGE);
@@ -509,8 +497,6 @@ static void TestShortLengths(nlTestSuite *inSuite __attribute__((unused)),
     lLength = 1;
 
     lResult = strntol(lString, lLength, &lEnd, 10);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == 0);
     NL_TEST_ASSERT(inSuite, lEnd == lString);
     NL_TEST_ASSERT(inSuite, errno == 0);
@@ -520,8 +506,6 @@ static void TestShortLengths(nlTestSuite *inSuite __attribute__((unused)),
     lLength = 1;
 
     lResult = strntol(lString, lLength, &lEnd, 10);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == 0);
     NL_TEST_ASSERT(inSuite, lEnd == lString);
     NL_TEST_ASSERT(inSuite, errno == 0);
@@ -564,8 +548,6 @@ static void TestShortLengths(nlTestSuite *inSuite __attribute__((unused)),
     lLength = 3;
 
     lResult = strntol(lString, lLength, &lEnd, 10);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == -2);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == 0);
@@ -588,8 +570,6 @@ static void TestShortLengths(nlTestSuite *inSuite __attribute__((unused)),
     lLength = 1;
 
     lResult = strntol(lString, lLength, &lEnd, 16);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == 0);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == 0);
@@ -599,8 +579,6 @@ static void TestShortLengths(nlTestSuite *inSuite __attribute__((unused)),
     lLength = 1;
 
     lResult = strntol(lString, lLength, &lEnd, 16);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == 0);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == 0);
@@ -682,8 +660,6 @@ static void TestBadHexLeading(nlTestSuite *inSuite __attribute__((unused)),
     lLength = strlen(lString);
 
     lResult = strntol(lString, lLength, &lEnd, 16);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == 0);
     NL_TEST_ASSERT(inSuite, lEnd == lString + 1);
     NL_TEST_ASSERT(inSuite, errno == 0);
@@ -693,8 +669,6 @@ static void TestBadHexLeading(nlTestSuite *inSuite __attribute__((unused)),
     lLength = strlen(lString);
 
     lResult = strntol(lString, lLength, &lEnd, 16);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == 0);
     NL_TEST_ASSERT(inSuite, lEnd == lString + 1);
     NL_TEST_ASSERT(inSuite, errno == 0);
