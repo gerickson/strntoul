@@ -38,8 +38,14 @@ noinst_HEADERS                                                   = \
 # Public library headers to distribute and install.
 
 include_HEADERS                                                  = \
+    strntoimax.h                                                   \
     strntol.h                                                      \
+    strntoll.h                                                     \
+    strntoq.h                                                      \
     strntoul.h                                                     \
+    strntoull.h                                                    \
+    strntoumax.h                                                   \
+    strntouq.h                                                     \
     $(NULL)
 
 libstrntoul_la_LDFLAGS                                           = \
