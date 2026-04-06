@@ -53,6 +53,7 @@ libstrntoul_la_LDFLAGS                                           = \
     $(NULL)
 
 libstrntoul_la_CPPFLAGS                                          = \
+    -D_BSD_SOURCE                                                  \
     -I$(top_srcdir)/src/include                                    \
     $(NULL)
 
