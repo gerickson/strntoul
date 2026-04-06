@@ -30,6 +30,9 @@ SUBDIRS                                                          = \
     $(NULL)
 
 noinst_HEADERS                                                   = \
+    strntoul-detail-signed-template.hpp                            \
+    strntoul-detail-unsigned-template.hpp                          \
+    strntoul-detail.hpp                                            \
     $(NULL)
 
 # Public library headers to distribute and install.
