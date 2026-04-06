@@ -1,5 +1,5 @@
 #
-#    Copyright 2024 Grant Erickson. All Rights Reserved.
+#    Copyright 2024-2026 Grant Erickson. All Rights Reserved.
 #
 #    Licensed under the Apache License, Version 2.0 (the "License");
 #    you may not use this file except in compliance with the License.
@@ -30,13 +30,22 @@ SUBDIRS                                                          = \
     $(NULL)
 
 noinst_HEADERS                                                   = \
+    strntoul-detail-signed-template.hpp                            \
+    strntoul-detail-unsigned-template.hpp                          \
+    strntoul-detail.hpp                                            \
     $(NULL)
 
 # Public library headers to distribute and install.
 
 include_HEADERS                                                  = \
+    strntoimax.h                                                   \
     strntol.h                                                      \
+    strntoll.h                                                     \
+    strntoq.h                                                      \
     strntoul.h                                                     \
+    strntoull.h                                                    \
+    strntoumax.h                                                   \
+    strntouq.h                                                     \
     $(NULL)
 
 libstrntoul_la_LDFLAGS                                           = \
@@ -44,12 +53,20 @@ libstrntoul_la_LDFLAGS                                           = \
     $(NULL)
 
 libstrntoul_la_CPPFLAGS                                          = \
+    -D_BSD_SOURCE                                                  \
     -I$(top_srcdir)/src/include                                    \
     $(NULL)
 
 libstrntoul_la_SOURCES                                           = \
+    strntoimax.cpp                                                 \
     strntol.cpp                                                    \
+    strntoll.cpp                                                   \
+    strntoq.cpp                                                    \
+    strntoul-detail.cpp                                            \
     strntoul.cpp                                                   \
+    strntoull.cpp                                                  \
+    strntoumax.cpp                                                 \
+    strntouq.cpp                                                   \
     $(NULL)
 
 install-headers: install-includeHEADERS

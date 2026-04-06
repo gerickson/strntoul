@@ -1,5 +1,5 @@
 /*
- *    Copyright (c) 2021-2024 Grant Erickson
+ *    Copyright (c) 2021-2026 Grant Erickson
  *    All rights reserved.
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
@@ -32,11 +32,14 @@
 
 #include <strntoul.h>
 
+// MARK: Type Declarations
+
+typedef unsigned long TestType;
 
 static void TestInvalidBases(nlTestSuite *inSuite __attribute__((unused)),
                              void *inContext __attribute__((unused)))
 {
-    unsigned long lResult;
+    TestType lResult;
 
     // A base of 1, just under the valid range, should fail
 
@@ -74,7 +77,7 @@ static void TestInvalidBases(nlTestSuite *inSuite __attribute__((unused)),
 static void TestZeroLength(nlTestSuite *inSuite __attribute__((unused)),
                            void *inContext __attribute__((unused)))
 {
-    unsigned long lResult;
+    TestType      lResult;
     const char *  lString;
     char *        lEnd;
 
@@ -139,7 +142,7 @@ static void TestImplicitBase(nlTestSuite *inSuite __attribute__((unused)),
                              void *inContext __attribute__((unused)))
 {
     const int     kBase = 0;
-    unsigned long lResult;
+    TestType      lResult;
     const char *  lString;
     size_t        lLength;
     char *        lEnd;
@@ -247,7 +250,7 @@ static void TestImplicitBase(nlTestSuite *inSuite __attribute__((unused)),
 static void TestSignedness(nlTestSuite *inSuite __attribute__((unused)),
                            void *inContext __attribute__((unused)))
 {
-    unsigned long lResult;
+    TestType      lResult;
     const char *  lString;
     size_t        lLength;
     char *        lEnd;
@@ -289,7 +292,7 @@ static void TestSignedness(nlTestSuite *inSuite __attribute__((unused)),
 static void TestLeadingSpace(nlTestSuite *inSuite __attribute__((unused)),
                              void *inContext __attribute__((unused)))
 {
-    unsigned long lResult;
+    TestType      lResult;
     const char *  lString;
     size_t        lLength;
     char *        lEnd;
@@ -389,7 +392,7 @@ static void TestLeadingSpace(nlTestSuite *inSuite __attribute__((unused)),
 static void TestOverflow(nlTestSuite *inSuite __attribute__((unused)),
                          void *inContext __attribute__((unused)))
 {
-    unsigned long lResult;
+    TestType      lResult;
     const char *  lString;
     size_t        lLength;
     char *        lEnd;
@@ -436,9 +439,9 @@ static void TestOverflow(nlTestSuite *inSuite __attribute__((unused)),
 }
 
 static void TestShortLengths(nlTestSuite *inSuite __attribute__((unused)),
-                           void *inContext __attribute__((unused)))
+                             void *inContext __attribute__((unused)))
 {
-    unsigned long lResult;
+    TestType      lResult;
     const char *  lString;
     size_t        lLength;
     char *        lEnd;
@@ -621,7 +624,7 @@ static void TestShortLengths(nlTestSuite *inSuite __attribute__((unused)),
 static void TestBadHexLeading(nlTestSuite *inSuite __attribute__((unused)),
                               void *inContext __attribute__((unused)))
 {
-    unsigned long lResult;
+    TestType      lResult;
     const char *  lString;
     size_t        lLength;
     char *        lEnd;

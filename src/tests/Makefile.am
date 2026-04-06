@@ -63,8 +63,14 @@ NLFOREIGN_FILE_DEPENDENCIES                      = \
 # Test applications that should be run when the 'check' target is run.
 
 check_PROGRAMS                                   = \
+    Test_strntoimax                                \
     Test_strntol                                   \
+    Test_strntoll                                  \
+    Test_strntoq                                   \
     Test_strntoul                                  \
+    Test_strntoull                                 \
+    Test_strntoumax                                \
+    Test_strntouq                                  \
     $(NULL)
 
 # Test applications and scripts that should be built and run when the
@@ -82,11 +88,29 @@ TESTS_ENVIRONMENT                                = \
 
 # Source, compiler, and linker options for test programs.
 
+Test_strntoimax_SOURCES                          = Test_strntoimax.cpp
+Test_strntoimax_LDADD                            = $(COMMON_LDADD)
+
 Test_strntol_SOURCES                             = Test_strntol.cpp
 Test_strntol_LDADD                               = $(COMMON_LDADD)
 
+Test_strntoll_SOURCES                            = Test_strntoll.cpp
+Test_strntoll_LDADD                              = $(COMMON_LDADD)
+
+Test_strntoq_SOURCES                             = Test_strntoq.cpp
+Test_strntoq_LDADD                               = $(COMMON_LDADD)
+
 Test_strntoul_SOURCES                            = Test_strntoul.cpp
 Test_strntoul_LDADD                              = $(COMMON_LDADD)
+
+Test_strntoull_SOURCES                           = Test_strntoull.cpp
+Test_strntoull_LDADD                             = $(COMMON_LDADD)
+
+Test_strntoumax_SOURCES                          = Test_strntoumax.cpp
+Test_strntoumax_LDADD                            = $(COMMON_LDADD)
+
+Test_strntouq_SOURCES                            = Test_strntouq.cpp
+Test_strntouq_LDADD                              = $(COMMON_LDADD)
 
 #
 # Foreign make dependencies

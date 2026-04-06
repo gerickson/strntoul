@@ -1,5 +1,5 @@
 /*
- *    Copyright (c) 2021-2024 Grant Erickson
+ *    Copyright (c) 2021-2026 Grant Erickson
  *    All rights reserved.
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
@@ -32,11 +32,14 @@
 
 #include <strntol.h>
 
+// MARK: Type Declarations
+
+typedef signed long TestType;
 
 static void TestInvalidBases(nlTestSuite *inSuite __attribute__((unused)),
                              void *inContext __attribute__((unused)))
 {
-    signed long lResult;
+    TestType lResult;
 
     // A base of 1, just under the valid range, should fail
 
@@ -74,7 +77,7 @@ static void TestInvalidBases(nlTestSuite *inSuite __attribute__((unused)),
 static void TestZeroLength(nlTestSuite *inSuite __attribute__((unused)),
                            void *inContext __attribute__((unused)))
 {
-    signed long   lResult;
+    TestType      lResult;
     const char *  lString;
     char *        lEnd;
 
@@ -139,7 +142,7 @@ static void TestImplicitBase(nlTestSuite *inSuite __attribute__((unused)),
                              void *inContext __attribute__((unused)))
 {
     const int     kBase = 0;
-    signed long   lResult;
+    TestType      lResult;
     const char *  lString;
     size_t        lLength;
     char *        lEnd;
@@ -247,7 +250,7 @@ static void TestImplicitBase(nlTestSuite *inSuite __attribute__((unused)),
 static void TestSignedness(nlTestSuite *inSuite __attribute__((unused)),
                            void *inContext __attribute__((unused)))
 {
-    signed long   lResult;
+    TestType      lResult;
     const char *  lString;
     size_t        lLength;
     char *        lEnd;
@@ -289,7 +292,7 @@ static void TestSignedness(nlTestSuite *inSuite __attribute__((unused)),
 static void TestLeadingSpace(nlTestSuite *inSuite __attribute__((unused)),
                              void *inContext __attribute__((unused)))
 {
-    signed long   lResult;
+    TestType      lResult;
     const char *  lString;
     size_t        lLength;
     char *        lEnd;
@@ -389,7 +392,7 @@ static void TestLeadingSpace(nlTestSuite *inSuite __attribute__((unused)),
 static void TestOverflow(nlTestSuite *inSuite __attribute__((unused)),
                          void *inContext __attribute__((unused)))
 {
-    signed long   lResult;
+    TestType      lResult;
     const char *  lString;
     size_t        lLength;
     char *        lEnd;
@@ -401,8 +404,6 @@ static void TestOverflow(nlTestSuite *inSuite __attribute__((unused)),
     lLength = strlen(lString);
 
     lResult = strntol(lString, lLength, &lEnd, 16);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == LONG_MAX);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == ERANGE);
@@ -412,8 +413,6 @@ static void TestOverflow(nlTestSuite *inSuite __attribute__((unused)),
     lLength = strlen(lString);
 
     lResult = strntol(lString, lLength, &lEnd, 16);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == LONG_MAX);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == ERANGE);
@@ -427,8 +426,6 @@ static void TestOverflow(nlTestSuite *inSuite __attribute__((unused)),
     lLength = strlen(lString);
 
     lResult = strntol(lString, lLength, &lEnd, 10);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == LONG_MAX);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == ERANGE);
@@ -438,8 +435,6 @@ static void TestOverflow(nlTestSuite *inSuite __attribute__((unused)),
     lLength = strlen(lString);
 
     lResult = strntol(lString, lLength, &lEnd, 10);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == LONG_MAX);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == ERANGE);
@@ -451,8 +446,6 @@ static void TestOverflow(nlTestSuite *inSuite __attribute__((unused)),
     lLength = strlen(lString);
 
     lResult = strntol(lString, lLength, &lEnd, 10);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == LONG_MIN);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == ERANGE);
@@ -462,17 +455,15 @@ static void TestOverflow(nlTestSuite *inSuite __attribute__((unused)),
     lLength = strlen(lString);
 
     lResult = strntol(lString, lLength, &lEnd, 10);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == LONG_MIN);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == ERANGE);
 }
 
 static void TestShortLengths(nlTestSuite *inSuite __attribute__((unused)),
-                           void *inContext __attribute__((unused)))
+                             void *inContext __attribute__((unused)))
 {
-    signed long   lResult;
+    TestType      lResult;
     const char *  lString;
     size_t        lLength;
     char *        lEnd;
@@ -509,8 +500,6 @@ static void TestShortLengths(nlTestSuite *inSuite __attribute__((unused)),
     lLength = 1;
 
     lResult = strntol(lString, lLength, &lEnd, 10);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == 0);
     NL_TEST_ASSERT(inSuite, lEnd == lString);
     NL_TEST_ASSERT(inSuite, errno == 0);
@@ -520,8 +509,6 @@ static void TestShortLengths(nlTestSuite *inSuite __attribute__((unused)),
     lLength = 1;
 
     lResult = strntol(lString, lLength, &lEnd, 10);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == 0);
     NL_TEST_ASSERT(inSuite, lEnd == lString);
     NL_TEST_ASSERT(inSuite, errno == 0);
@@ -564,8 +551,6 @@ static void TestShortLengths(nlTestSuite *inSuite __attribute__((unused)),
     lLength = 3;
 
     lResult = strntol(lString, lLength, &lEnd, 10);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == -2);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == 0);
@@ -588,8 +573,6 @@ static void TestShortLengths(nlTestSuite *inSuite __attribute__((unused)),
     lLength = 1;
 
     lResult = strntol(lString, lLength, &lEnd, 16);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == 0);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == 0);
@@ -599,8 +582,6 @@ static void TestShortLengths(nlTestSuite *inSuite __attribute__((unused)),
     lLength = 1;
 
     lResult = strntol(lString, lLength, &lEnd, 16);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == 0);
     NL_TEST_ASSERT(inSuite, lEnd == lString + lLength);
     NL_TEST_ASSERT(inSuite, errno == 0);
@@ -665,7 +646,7 @@ static void TestShortLengths(nlTestSuite *inSuite __attribute__((unused)),
 static void TestBadHexLeading(nlTestSuite *inSuite __attribute__((unused)),
                               void *inContext __attribute__((unused)))
 {
-    signed long   lResult;
+    TestType      lResult;
     const char *  lString;
     size_t        lLength;
     char *        lEnd;
@@ -682,8 +663,6 @@ static void TestBadHexLeading(nlTestSuite *inSuite __attribute__((unused)),
     lLength = strlen(lString);
 
     lResult = strntol(lString, lLength, &lEnd, 16);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == 0);
     NL_TEST_ASSERT(inSuite, lEnd == lString + 1);
     NL_TEST_ASSERT(inSuite, errno == 0);
@@ -693,8 +672,6 @@ static void TestBadHexLeading(nlTestSuite *inSuite __attribute__((unused)),
     lLength = strlen(lString);
 
     lResult = strntol(lString, lLength, &lEnd, 16);
-    fprintf(stderr, "%s: %d: lResult %ld lString %p lEnd %p\n",
-            __FILE__, __LINE__, lResult, lString, lEnd);
     NL_TEST_ASSERT(inSuite, lResult == 0);
     NL_TEST_ASSERT(inSuite, lEnd == lString + 1);
     NL_TEST_ASSERT(inSuite, errno == 0);
